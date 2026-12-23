@@ -2,8 +2,14 @@
 """Generate a bespoke dark-glass animated assets/analytics.svg from live GitHub data.
 
 Zero external dependencies (Python stdlib only).
-Uses GITHUB_TOKEN from env when available (GitHub Actions) to avoid rate limits
-and fetch exact byte-weighted language totals.
+
+Secrets (optional, read from env — never logged or embedded in output):
+- GITHUB_TOKEN       : Default GitHub Actions token (public repo/language metadata).
+- METRICS_TOKEN      : Classic PAT (read:user) for the primary account's aggregate
+                       public + private contribution counts.
+- WORK_GITHUB_TOKEN  : Classic PAT (read:user) for a secondary GitHub account whose
+                       aggregate contribution counts are merged into the same unified
+                       totals (no separate section, no private repo/org/email names).
 """
 
 from __future__ import annotations
@@ -19,6 +25,8 @@ import urllib.request
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "CiaoRaviRaj")
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+METRICS_TOKEN = os.environ.get("METRICS_TOKEN", "").strip()
+WORK_GITHUB_TOKEN = os.environ.get("WORK_GITHUB_TOKEN", "").strip()
 OUT_PATH = pathlib.Path(__file__).resolve().parent.parent / "assets" / "analytics.svg"
 
 LANG_COLORS = {
@@ -34,24 +42,102 @@ LANG_COLORS = {
 
 DEFAULT_LANG_COLOR = "#64748B"
 
+VIEWER_CONTRIBUTIONS_QUERY = """
+query {
+  viewer {
+    contributionsCollection {
+      totalCommitContributions
+      restrictedContributionsCount
+      totalPullRequestContributions
+      totalPullRequestReviewContributions
+      contributionCalendar {
+        totalContributions
+      }
+    }
+  }
+}
+"""
 
-def api_get(url: str):
+
+def api_get(url: str, token: str = ""):
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": f"{USERNAME}-profile-analytics",
     }
-    if TOKEN:
-        headers["Authorization"] = f"Bearer {TOKEN}"
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def graphql_post(query: str, token: str) -> dict:
+    payload = json.dumps({"query": query}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": f"{USERNAME}-profile-analytics",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if data.get("errors"):
+        raise RuntimeError("GraphQL query returned errors")
+    return data.get("data", {})
+
+
+def fetch_viewer_contributions(token: str) -> dict | None:
+    """Fetch anonymized aggregate contribution counts for the token's owner."""
+    if not token:
+        return None
+    try:
+        res = graphql_post(VIEWER_CONTRIBUTIONS_QUERY, token)
+        cc = res["viewer"]["contributionsCollection"]
+        total_commits = int(cc.get("totalCommitContributions", 0)) + int(cc.get("restrictedContributionsCount", 0))
+        total_contribs = int(cc.get("contributionCalendar", {}).get("totalContributions", 0))
+        total_prs = int(cc.get("totalPullRequestContributions", 0))
+        total_reviews = int(cc.get("totalPullRequestReviewContributions", 0))
+        return {
+            "contributions": total_contribs,
+            "commits": total_commits,
+            "prs_and_reviews": total_prs + total_reviews,
+        }
+    except Exception as exc:
+        # Log generic error only (never log tokens, usernames, or private details)
+        print(f"warning: failed viewer GraphQL fetch ({type(exc).__name__})", file=sys.stderr)
+        return None
+
+
+def fetch_merged_contributions() -> dict | None:
+    """Merge anonymized aggregate contribution totals across configured tokens into one unified dict."""
+    parts: list[dict] = []
+    primary = fetch_viewer_contributions(METRICS_TOKEN)
+    if primary:
+        parts.append(primary)
+    secondary = fetch_viewer_contributions(WORK_GITHUB_TOKEN)
+    if secondary:
+        parts.append(secondary)
+    if not parts:
+        return None
+    return {
+        "contributions": sum(p["contributions"] for p in parts),
+        "commits": sum(p["commits"] for p in parts),
+        "prs_and_reviews": sum(p["prs_and_reviews"] for p in parts),
+    }
 
 
 def fetch_all_repos() -> list[dict]:
     repos: list[dict] = []
     page = 1
     while True:
-        batch = api_get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=pushed&page={page}")
+        batch = api_get(
+            f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=pushed&page={page}",
+            token=TOKEN,
+        )
         if not batch:
             break
         repos.extend(batch)
@@ -62,7 +148,7 @@ def fetch_all_repos() -> list[dict]:
 
 
 def fetch_analytics(langs_override: list[tuple[str, float, str]] | None = None) -> dict:
-    user = api_get(f"https://api.github.com/users/{USERNAME}")
+    user = api_get(f"https://api.github.com/users/{USERNAME}", token=TOKEN)
     repos = fetch_all_repos()
 
     nonforks = [r for r in repos if not r.get("fork")]
@@ -81,7 +167,7 @@ def fetch_analytics(langs_override: list[tuple[str, float, str]] | None = None) 
         if TOKEN:
             for repo in code_repos:
                 try:
-                    data = api_get(repo["languages_url"])
+                    data = api_get(repo["languages_url"], token=TOKEN)
                     for k, v in data.items():
                         lang_bytes[k] += int(v)
                 except Exception as exc:
@@ -122,6 +208,7 @@ def fetch_analytics(langs_override: list[tuple[str, float, str]] | None = None) 
             for r in recent_repos
         ],
         "last_push_label": last_push_label,
+        "merged_contribs": fetch_merged_contributions(),
     }
 
 
@@ -139,8 +226,50 @@ def compute_bar_widths(top_langs: list[tuple[str, float, str]], bar_w: float, mi
     if deficit > 0:
         largest_i = max(range(len(widths)), key=lambda i: widths[i])
         widths[largest_i] = max(min_w, widths[largest_i] - deficit)
-    # Round cumulative boundaries so adjacent rects never leave hairline gaps
     return widths
+
+
+def format_count(n: int) -> str:
+    return f"{n:,}"
+
+
+def render_kpi_cards(data: dict) -> str:
+    primary_sub = f'{data["primary_pct"]:.1f}% share' if data["top_langs"] else "n/a"
+    mc = data.get("merged_contribs")
+
+    if mc:
+        cards = [
+            ("CONTRIBUTIONS", format_count(mc["contributions"]), "last 12 months", "#38BDF8", "28"),
+            ("COMMITS", format_count(mc["commits"]), "all repos", "#34D399", "28"),
+            ("PRs & REVIEWS", format_count(mc["prs_and_reviews"]), "last 12 months", "#818CF8", "28"),
+            ("PRIMARY LANGUAGE", data["primary_lang"], primary_sub, "#FBBF24", "22"),
+        ]
+    else:
+        cards = [
+            ("PUBLIC REPOS", str(data["public_repos"]), "all public", "#38BDF8", "28"),
+            ("ORIGINAL BUILDS", str(data["original_repos"]), "non-fork", "#34D399", "28"),
+            ("ON GITHUB", f'{data["years_active"]}+ yrs', f'since {data["member_since"]}', "#818CF8", "28"),
+            ("PRIMARY LANGUAGE", data["primary_lang"], primary_sub, "#FBBF24", "22"),
+        ]
+
+    sub_colors = ["#38BDF8", "#34D399", "#A5B4FC", "#FCD34D"]
+    out = []
+    for idx, ((label, value, sub, bar_color, fsize), sub_color) in enumerate(zip(cards, sub_colors)):
+        x = 48 + idx * 281
+        val_y = "59" if fsize == "28" else "58"
+        out.append(
+            f'  <g transform="translate({x}, 76)">\n'
+            f'    <g clip-path="url(#kpiClip)">\n'
+            f'      <rect width="261" height="74" fill="#0F172A"/>\n'
+            f'      <rect width="261" height="3" fill="{bar_color}" fill-opacity="0.9"/>\n'
+            f'    </g>\n'
+            f'    <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>\n'
+            f'    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">{html.escape(label)}</text>\n'
+            f'    <text x="20" y="{val_y}" class="sans" font-size="{fsize}" font-weight="700" fill="#F8FAFC">{html.escape(value)}</text>\n'
+            f'    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="{sub_color}">{html.escape(sub)}</text>\n'
+            f'  </g>'
+        )
+    return "\n\n".join(out)
 
 
 def render_svg(data: dict) -> str:
@@ -157,8 +286,6 @@ def render_svg(data: dict) -> str:
             f'      <rect x="{x_start:.1f}" y="0" width="{seg_w:.1f}" height="{bar_h}" fill="{color}"/>'
         )
 
-    # Build 2-column language legend (3 items per column, symmetric 26px outer pads)
-    # Bottom baseline at ly = 92 + 2*28 = 148 -> generous 24px bottom pad inside height=172 card
     legend_svg = []
     for idx, (name, pct, color) in enumerate(data["top_langs"]):
         col = idx // 3
@@ -171,8 +298,6 @@ def render_svg(data: dict) -> str:
             f'    <text x="{lx + 230}" y="{ly}" text-anchor="end" class="mono" font-size="12" fill="#94A3B8">{pct:.1f}%</text>'
         )
 
-    # Build recent active repos list (symmetric 26px outer pads)
-    # Row 2 rect ends at (134 - 14) + 28 = 148 -> exact 24px bottom pad inside height=172 card
     recent_svg = []
     for idx, (rname, rdate, rlang) in enumerate(data["recent"]):
         ry = 62 + idx * 36
@@ -185,8 +310,6 @@ def render_svg(data: dict) -> str:
             f'    <text x="382" y="{ry + 4}" text-anchor="end" class="mono" font-size="10.5" fill="{lcolor}">{html.escape(rlang)}</text>\n'
             f'    <text x="502" y="{ry + 4}" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">{html.escape(rdate)}</text>'
         )
-
-    primary_sub = f'{data["primary_pct"]:.1f}% share' if data["top_langs"] else "n/a"
 
     return f"""<svg width="1200" height="368" viewBox="0 0 1200 368" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Analytics Snapshot for {html.escape(data['username'])}">
   <defs>
@@ -226,49 +349,7 @@ def render_svg(data: dict) -> str:
   <path class="rail-pulse" d="M 48 56 L 1152 56" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-dasharray="96 1200"/>
 
   <!-- 4 Symmetric KPI Cards (48 + 4*261 + 3*20 = 1152px exact) -->
-  <g transform="translate(48, 76)">
-    <g clip-path="url(#kpiClip)">
-      <rect width="261" height="74" fill="#0F172A"/>
-      <rect width="261" height="3" fill="#38BDF8" fill-opacity="0.9"/>
-    </g>
-    <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
-    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">PUBLIC REPOS</text>
-    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">{data['public_repos']}</text>
-    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#38BDF8">all public</text>
-  </g>
-
-  <g transform="translate(329, 76)">
-    <g clip-path="url(#kpiClip)">
-      <rect width="261" height="74" fill="#0F172A"/>
-      <rect width="261" height="3" fill="#34D399" fill-opacity="0.9"/>
-    </g>
-    <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
-    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">ORIGINAL BUILDS</text>
-    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">{data['original_repos']}</text>
-    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#34D399">non-fork</text>
-  </g>
-
-  <g transform="translate(610, 76)">
-    <g clip-path="url(#kpiClip)">
-      <rect width="261" height="74" fill="#0F172A"/>
-      <rect width="261" height="3" fill="#818CF8" fill-opacity="0.9"/>
-    </g>
-    <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
-    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">ON GITHUB</text>
-    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">{data['years_active']}+ yrs</text>
-    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#A5B4FC">since {html.escape(data['member_since'])}</text>
-  </g>
-
-  <g transform="translate(891, 76)">
-    <g clip-path="url(#kpiClip)">
-      <rect width="261" height="74" fill="#0F172A"/>
-      <rect width="261" height="3" fill="#FBBF24" fill-opacity="0.9"/>
-    </g>
-    <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
-    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">PRIMARY LANGUAGE</text>
-    <text x="20" y="58" class="sans" font-size="22" font-weight="700" fill="#F8FAFC">{html.escape(data['primary_lang'])}</text>
-    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#FCD34D">{html.escape(primary_sub)}</text>
-  </g>
+{render_kpi_cards(data)}
 
   <!-- Bottom Left Card: Language Distribution (h=172 -> exact 24px bottom pad below row 3) -->
   <g transform="translate(48, 168)">
@@ -310,7 +391,8 @@ def main() -> int:
     svg = render_svg(data)
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(svg, encoding="utf-8")
-    print(f"Wrote {OUT_PATH} ({len(svg)} bytes)")
+    mode = "unified" if data.get("merged_contribs") else "public-only"
+    print(f"Wrote {OUT_PATH} ({len(svg)} bytes, mode={mode})")
     return 0
 
 
