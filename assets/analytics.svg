@@ -1,0 +1,143 @@
+<svg width="1200" height="332" viewBox="0 0 1200 332" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Analytics Snapshot for CiaoRaviRaj">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="332" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#0D1321"/>
+    </linearGradient>
+    <clipPath id="barClip">
+      <rect width="490" height="12" rx="6"/>
+    </clipPath>
+    <clipPath id="kpiClip">
+      <rect width="261" height="74" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .rail-pulse { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes railSweep {
+        0%, 35% { stroke-dashoffset: 1104; opacity: 0; }
+        42% { opacity: 1; }
+        92% { opacity: 1; }
+        100% { stroke-dashoffset: -120; opacity: 0; }
+      }
+      .rail-pulse { animation: railSweep 7.5s linear infinite; }
+    }
+  </style>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="330.5" rx="16" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Section header -->
+  <text x="48" y="42" class="mono" font-size="11.5" font-weight="700" fill="#38BDF8" letter-spacing="1.6">GITHUB ANALYTICS</text>
+  <text x="1152" y="42" text-anchor="end" class="mono" font-size="11" fill="#64748B">UPDATED DEC 23, 2026 · AUTO-SYNCED DAILY</text>
+  <line x1="48" y1="56" x2="1152" y2="56" stroke="#1E293B" stroke-width="1.2"/>
+  <path class="rail-pulse" d="M 48 56 L 1152 56" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-dasharray="96 1200"/>
+
+  <!-- 4 Symmetric KPI Cards (48 + 4*261 + 3*20 = 1152px exact) -->
+  <g transform="translate(48, 76)">
+    <g clip-path="url(#kpiClip)">
+      <rect width="261" height="74" fill="#0F172A"/>
+      <rect width="261" height="3" fill="#38BDF8" fill-opacity="0.9"/>
+    </g>
+    <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
+    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">PUBLIC REPOS</text>
+    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">52</text>
+    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#38BDF8">all public</text>
+  </g>
+
+  <g transform="translate(329, 76)">
+    <g clip-path="url(#kpiClip)">
+      <rect width="261" height="74" fill="#0F172A"/>
+      <rect width="261" height="3" fill="#34D399" fill-opacity="0.9"/>
+    </g>
+    <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
+    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">ORIGINAL BUILDS</text>
+    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">41</text>
+    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#34D399">non-fork</text>
+  </g>
+
+  <g transform="translate(610, 76)">
+    <g clip-path="url(#kpiClip)">
+      <rect width="261" height="74" fill="#0F172A"/>
+      <rect width="261" height="3" fill="#818CF8" fill-opacity="0.9"/>
+    </g>
+    <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
+    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">ON GITHUB</text>
+    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">6+ yrs</text>
+    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#A5B4FC">since Sep 2020</text>
+  </g>
+
+  <g transform="translate(891, 76)">
+    <g clip-path="url(#kpiClip)">
+      <rect width="261" height="74" fill="#0F172A"/>
+      <rect width="261" height="3" fill="#FBBF24" fill-opacity="0.9"/>
+    </g>
+    <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
+    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">PRIMARY LANGUAGE</text>
+    <text x="20" y="58" class="sans" font-size="23" font-weight="700" fill="#F8FAFC">JavaScript</text>
+    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#FCD34D">2 stars</text>
+  </g>
+
+  <!-- Bottom Left Card: Language Distribution (w=542, x=48..590) -->
+  <g transform="translate(48, 168)">
+    <rect width="542" height="140" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+    <text x="26" y="30" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8" letter-spacing="1.2">TOP LANGUAGES</text>
+    <text x="516" y="30" text-anchor="end" class="mono" font-size="10" fill="#64748B">NON-FORK REPOS</text>
+
+    <!-- Proportional stacked bar -->
+    <g transform="translate(26, 48)" clip-path="url(#barClip)">
+      <rect width="490" height="12" fill="#1E293B"/>
+      <rect x="0.0" y="0" width="209.7" height="12" fill="#FACC15"/>
+      <rect x="209.7" y="0" width="178.8" height="12" fill="#38BDF8"/>
+      <rect x="388.6" y="0" width="48.0" height="12" fill="#34D399"/>
+      <rect x="436.6" y="0" width="28.4" height="12" fill="#A78BFA"/>
+      <rect x="465.0" y="0" width="23.0" height="12" fill="#FB7185"/>
+      <rect x="488.0" y="0" width="2.0" height="12" fill="#F472B6"/>
+    </g>
+
+    <!-- 2-column legend -->
+    <circle cx="31" cy="88" r="4.5" fill="#FACC15"/>
+    <text x="44" y="92" class="mono" font-size="12" font-weight="600" fill="#E2E8F0">JavaScript</text>
+    <text x="256" y="92" text-anchor="end" class="mono" font-size="12" fill="#94A3B8">42.8%</text>
+    <circle cx="31" cy="116" r="4.5" fill="#38BDF8"/>
+    <text x="44" y="120" class="mono" font-size="12" font-weight="600" fill="#E2E8F0">TypeScript</text>
+    <text x="256" y="120" text-anchor="end" class="mono" font-size="12" fill="#94A3B8">36.5%</text>
+    <circle cx="31" cy="144" r="4.5" fill="#34D399"/>
+    <text x="44" y="148" class="mono" font-size="12" font-weight="600" fill="#E2E8F0">Python</text>
+    <text x="256" y="148" text-anchor="end" class="mono" font-size="12" fill="#94A3B8">9.8%</text>
+    <circle cx="291" cy="88" r="4.5" fill="#A78BFA"/>
+    <text x="304" y="92" class="mono" font-size="12" font-weight="600" fill="#E2E8F0">CSS</text>
+    <text x="516" y="92" text-anchor="end" class="mono" font-size="12" fill="#94A3B8">5.8%</text>
+    <circle cx="291" cy="116" r="4.5" fill="#FB7185"/>
+    <text x="304" y="120" class="mono" font-size="12" font-weight="600" fill="#E2E8F0">HTML</text>
+    <text x="516" y="120" text-anchor="end" class="mono" font-size="12" fill="#94A3B8">4.7%</text>
+    <circle cx="291" cy="144" r="4.5" fill="#F472B6"/>
+    <text x="304" y="148" class="mono" font-size="12" font-weight="600" fill="#E2E8F0">SCSS</text>
+    <text x="516" y="148" text-anchor="end" class="mono" font-size="12" fill="#94A3B8">0.4%</text>
+  </g>
+
+  <!-- Bottom Right Card: Recently Active Repositories (w=542, x=610..1152) -->
+  <g transform="translate(610, 168)">
+    <rect width="542" height="140" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+    <text x="26" y="30" class="mono" font-size="10.5" font-weight="700" fill="#34D399" letter-spacing="1.2">RECENTLY ACTIVE</text>
+    <text x="516" y="30" text-anchor="end" class="mono" font-size="10" fill="#64748B">LAST PUSHED</text>
+
+    <rect x="26" y="48" width="490" height="28" rx="7" fill="#020617" fill-opacity="0.65" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="42" cy="62" r="3.5" fill="#34D399"/>
+    <text x="55" y="66" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">fast-api-docs</text>
+    <text x="382" y="66" text-anchor="end" class="mono" font-size="10.5" fill="#34D399">Python</text>
+    <text x="502" y="66" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">2026-08-20</text>
+    <rect x="26" y="84" width="490" height="28" rx="7" fill="#020617" fill-opacity="0.65" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="42" cy="98" r="3.5" fill="#34D399"/>
+    <text x="55" y="102" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">deep-research-ai</text>
+    <text x="382" y="102" text-anchor="end" class="mono" font-size="10.5" fill="#34D399">Python</text>
+    <text x="502" y="102" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">2026-06-29</text>
+    <rect x="26" y="120" width="490" height="28" rx="7" fill="#020617" fill-opacity="0.65" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="42" cy="134" r="3.5" fill="#38BDF8"/>
+    <text x="55" y="138" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">myProtfolio</text>
+    <text x="382" y="138" text-anchor="end" class="mono" font-size="10.5" fill="#38BDF8">TypeScript</text>
+    <text x="502" y="138" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">2026-01-29</text>
+  </g>
+</svg>

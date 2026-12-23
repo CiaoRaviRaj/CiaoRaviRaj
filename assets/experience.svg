@@ -4,11 +4,17 @@
       <stop offset="0%" stop-color="#090D16"/>
       <stop offset="100%" stop-color="#0D1321"/>
     </linearGradient>
-    <linearGradient id="lineGrad" x1="0" y1="90" x2="0" y2="230" gradientUnits="userSpaceOnUse">
+    <linearGradient id="lineGrad" x1="0" y1="100" x2="0" y2="232" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#34D399"/>
       <stop offset="55%" stop-color="#38BDF8"/>
       <stop offset="100%" stop-color="#334155"/>
     </linearGradient>
+    <clipPath id="role1Clip">
+      <rect width="1050" height="114" rx="12"/>
+    </clipPath>
+    <clipPath id="role2Clip">
+      <rect width="1050" height="62" rx="12"/>
+    </clipPath>
   </defs>
   <style>
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
@@ -30,7 +36,7 @@
   <text x="1152" y="42" text-anchor="end" class="mono" font-size="11" fill="#64748B">3.5+ YEARS SHIPPING PRODUCTION SYSTEMS</text>
   <line x1="48" y1="56" x2="1152" y2="56" stroke="#1E293B" stroke-width="1"/>
 
-  <!-- Vertical timeline rail -->
+  <!-- Vertical timeline rail aligned exactly dot-to-dot -->
   <line x1="70" y1="100" x2="70" y2="232" stroke="url(#lineGrad)" stroke-width="2" stroke-linecap="round"/>
 
   <!-- Role 1: Zignuts Technolab (active) -->
@@ -38,14 +44,18 @@
   <circle class="dot-pulse" cx="70" cy="100" r="5.5" fill="#34D399"/>
 
   <g transform="translate(102, 78)">
-    <rect width="1050" height="114" rx="12" fill="#0F172A" fill-opacity="0.92" stroke="#1E293B" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="114" rx="2" fill="#34D399" fill-opacity="0.9"/>
+    <g clip-path="url(#role1Clip)">
+      <rect width="1050" height="114" fill="#0F172A" fill-opacity="0.92"/>
+      <rect x="0" y="0" width="4" height="114" fill="#34D399" fill-opacity="0.9"/>
+    </g>
+    <rect width="1050" height="114" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
 
-    <!-- Header row -->
-    <text x="24" y="30" class="sans" font-size="16" font-weight="700" fill="#F8FAFC">Full Stack Web Developer</text>
-    <text x="232" y="30" class="mono" font-size="13" font-weight="600" fill="#34D399">@ Zignuts Technolab</text>
-    <rect x="844" y="13" width="184" height="24" rx="12" fill="#064E3B" fill-opacity="0.5" stroke="#34D399" stroke-opacity="0.4" stroke-width="1"/>
-    <text x="936" y="29" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#6EE7B7">Nov 2022 – Present</text>
+    <!-- Single <text> + <tspan> prevents any cross-OS font collision -->
+    <text x="24" y="30" class="sans" font-size="16" font-weight="700" fill="#F8FAFC">Full Stack Web Developer<tspan dx="10" class="mono" font-size="13" font-weight="600" fill="#34D399">@ Zignuts Technolab</tspan></text>
+
+    <!-- Tightened date pill aligned to exact 24px right pad (870+156=1026, 1050-1026=24) -->
+    <rect x="870" y="13" width="156" height="24" rx="12" fill="#064E3B" fill-opacity="0.5" stroke="#34D399" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="948" y="29" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#6EE7B7">Nov 2022 – Present</text>
 
     <!-- Description -->
     <text x="24" y="57" class="sans" font-size="13" fill="#94A3B8">Architected scalable backends for AI-powered SaaS platforms (Node.js, FastAPI, LangChain, PostgreSQL, AWS).</text>
@@ -68,11 +78,15 @@
   <circle cx="70" cy="232" r="5" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
 
   <g transform="translate(102, 206)">
-    <rect width="1050" height="62" rx="12" fill="#0F172A" fill-opacity="0.78" stroke="#1E293B" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="62" rx="2" fill="#38BDF8" fill-opacity="0.7"/>
-    <text x="24" y="27" class="sans" font-size="15" font-weight="700" fill="#E2E8F0">Full Stack Developer Intern</text>
-    <text x="234" y="27" class="mono" font-size="12.5" font-weight="600" fill="#38BDF8">@ PeopleMatic Labs</text>
-    <text x="1028" y="27" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">Aug 2022 – Nov 2022</text>
+    <g clip-path="url(#role2Clip)">
+      <rect width="1050" height="62" fill="#0F172A" fill-opacity="0.78"/>
+      <rect x="0" y="0" width="4" height="62" fill="#38BDF8" fill-opacity="0.75"/>
+    </g>
+    <rect width="1050" height="62" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Single <text> + <tspan> prevents any cross-OS font collision -->
+    <text x="24" y="27" class="sans" font-size="15" font-weight="700" fill="#E2E8F0">Full Stack Developer Intern<tspan dx="10" class="mono" font-size="12.5" font-weight="600" fill="#38BDF8">@ PeopleMatic Labs</tspan></text>
+    <text x="1026" y="27" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">Aug 2022 – Nov 2022</text>
     <text x="24" y="48" class="sans" font-size="12.5" fill="#94A3B8">Delivered client-facing React, Node.js &amp; MongoDB features; improved sprint planning, testing, and release reliability.</text>
   </g>
 </svg>

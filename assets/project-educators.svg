@@ -42,7 +42,7 @@
     <text x="92" y="38.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#6EE7B7" letter-spacing="0.8">EDTECH · GENAI</text>
 
     <!-- Corner link icon -->
-    <path d="M546 37 L555 28 M548 28 H555 V35" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M549 37 L558 28 M551 28 H558 V35" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
     <!-- Title & description -->
     <text x="26" y="78" class="mono" font-size="19" font-weight="700" fill="#F8FAFC">ai-powered-educators</text>
@@ -63,8 +63,8 @@
 
     <!-- Bottom divider & CTA -->
     <line x1="26" y1="173" x2="558" y2="173" stroke="#1E293B" stroke-width="1"/>
-    <text x="26" y="191" class="mono" font-size="11" font-weight="600" fill="#6EE7B7">Open Live Demo →</text>
-    <text x="558" y="191" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">Frontend + Backend</text>
+    <text x="26" y="191" class="mono" font-size="11" font-weight="600" fill="#6EE7B7">View Source &amp; Demo →</text>
+    <text x="558" y="191" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">TypeScript · Full Stack</text>
   </g>
   <rect x="0.75" y="0.75" width="582.5" height="204.5" rx="14" stroke="#1E293B" stroke-width="1.5"/>
 </svg>
