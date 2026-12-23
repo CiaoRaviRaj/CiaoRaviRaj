@@ -5,12 +5,12 @@
       <stop offset="50%" stop-color="#0D1321"/>
       <stop offset="100%" stop-color="#090D16"/>
     </linearGradient>
-    <radialGradient id="footGlowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 110) scale(360 140)">
-      <stop stop-color="#38BDF8" stop-opacity="0.18"/>
+    <radialGradient id="footGlowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 110) scale(380 150)">
+      <stop stop-color="#38BDF8" stop-opacity="0.22"/>
       <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="footGlowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(940 110) scale(360 140)">
-      <stop stop-color="#818CF8" stop-opacity="0.16"/>
+    <radialGradient id="footGlowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(940 110) scale(380 150)">
+      <stop stop-color="#818CF8" stop-opacity="0.20"/>
       <stop offset="1" stop-color="#818CF8" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="footLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
@@ -19,6 +19,11 @@
       <stop offset="50%" stop-color="#818CF8" stop-opacity="0.95"/>
       <stop offset="78%" stop-color="#34D399" stop-opacity="0.9"/>
       <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="footBeam" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
     <pattern id="footGrid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.045" stroke-width="1"/>
@@ -31,31 +36,37 @@
   <style>
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .pulse-dot { transform-box: fill-box; transform-origin: center; }
+    .pulse-dot, .radar { transform-box: fill-box; transform-origin: center; }
     @media (prefers-reduced-motion: no-preference) {
-      @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.25); } }
+      @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.2); } }
+      @keyframes radar { 0% { opacity: 0.7; transform: scale(0.9); } 100% { opacity: 0; transform: scale(2.8); } }
+      @keyframes breathe { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+      @keyframes sweep { 0% { transform: translateX(-280px); } 100% { transform: translateX(1240px); } }
       .pulse-dot { animation: pulse 2.2s ease-in-out infinite; }
+      .radar { animation: radar 2.2s ease-out infinite; }
+      .glow-a { animation: breathe 5.5s ease-in-out infinite; }
+      .glow-b { animation: breathe 6.5s ease-in-out 1.8s infinite; }
+      .beam { animation: sweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
     }
   </style>
 
   <g clip-path="url(#footClip)">
     <rect width="1200" height="118" fill="url(#footBg)"/>
     <rect width="1200" height="118" fill="url(#footGrid)"/>
-    <rect width="1200" height="118" fill="url(#footGlowA)"/>
-    <rect width="1200" height="118" fill="url(#footGlowB)"/>
+    <rect class="glow-a" width="1200" height="118" fill="url(#footGlowA)"/>
+    <rect class="glow-b" width="1200" height="118" fill="url(#footGlowB)"/>
     <rect x="0" y="0" width="1200" height="3" fill="url(#footLine)"/>
+    <rect class="beam" x="0" y="0" width="260" height="3" fill="url(#footBeam)"/>
 
-    <!-- Top eyebrow pill -->
+    <!-- Top eyebrow pill with radar ripple -->
     <g transform="translate(490, 18)">
-      <rect width="220" height="22" rx="11" fill="#064E3B" fill-opacity="0.45" stroke="#34D399" stroke-opacity="0.42" stroke-width="1"/>
-      <circle class="pulse-dot" cx="15" cy="11" r="3.2" fill="#34D399"/>
+      <rect width="220" height="22" rx="11" fill="#064E3B" fill-opacity="0.45" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
+      <circle class="radar" cx="15" cy="11" r="3.2" fill="none" stroke="#34D399" stroke-width="1.2"/>
+      <circle class="pulse-dot" cx="15" cy="11" r="3" fill="#34D399"/>
       <text x="27" y="14.5" class="mono" font-size="9.5" font-weight="600" fill="#6EE7B7" letter-spacing="0.8">TYPICALLY REPLIES &lt; 24H</text>
     </g>
 
-    <!-- Headline -->
     <text x="600" y="72" text-anchor="middle" class="sans" font-size="25" font-weight="750" fill="#F8FAFC" letter-spacing="-0.6">Let&apos;s build something worth shipping.</text>
-
-    <!-- Subline -->
     <text x="600" y="96" text-anchor="middle" class="mono" font-size="11.5" fill="#94A3B8" letter-spacing="0.3">Senior Full Stack &amp; AI Backend roles · SaaS architecture · Technical collaborations</text>
   </g>
 

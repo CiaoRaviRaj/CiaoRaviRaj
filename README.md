@@ -16,7 +16,7 @@
 <a href="https://x.com/ciaoraviraj">
   <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" />
 </a>
-<a href="mailto:ciaoraviraj@gmail.com">
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=ciaoraviraj@gmail.com&su=Let%27s%20Connect%20%E2%80%94%20Hi%20Ravi">
   <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
 </a>
 
@@ -40,7 +40,7 @@ I'm **Ravi Raj** — a **Backend-Focused Full Stack Engineer** (3.5+ yrs) buildi
 
 - Currently at **Zignuts Technolab** owning backend architecture end-to-end: Postgres schemas, agent orchestration, SSE/WebSocket streaming, Stripe billing, and AWS deployment.
 - Comfortable from **FastAPI & Node.js** APIs down to **PostgreSQL / Redis** internals and **Next.js** streaming UIs.
-- Based in **Gandhinagar, India** (`UTC+5:30`) · Reach me at **[ciaoraviraj@gmail.com](mailto:ciaoraviraj@gmail.com)**.
+- Based in **Gandhinagar, India** (`UTC+5:30`) · Reach me at **[ciaoraviraj@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=ciaoraviraj@gmail.com&su=Let%27s%20Connect%20%E2%80%94%20Hi%20Ravi)**.
 
 ---
 
@@ -164,14 +164,14 @@ I'm **Ravi Raj** — a **Backend-Focused Full Stack Engineer** (3.5+ yrs) buildi
 ---
 
 <div align="center">
-  <a href="mailto:ciaoraviraj@gmail.com?subject=Let's%20Connect%20%E2%80%94%20Hi%20Ravi">
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ciaoraviraj@gmail.com&su=Let%27s%20Connect%20%E2%80%94%20Hi%20Ravi">
     <img src="./assets/footer.svg" alt="Let's build something worth shipping." width="100%" />
   </a>
 
   <table>
     <tr>
       <td width="25%" align="center">
-        <a href="mailto:ciaoraviraj@gmail.com?subject=Let's%20Connect%20%E2%80%94%20Hi%20Ravi">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ciaoraviraj@gmail.com&su=Let%27s%20Connect%20%E2%80%94%20Hi%20Ravi">
           <img src="./assets/connect-email.svg" alt="Email Ravi Raj at ciaoraviraj@gmail.com" width="100%" />
         </a>
       </td>
