@@ -10,55 +10,72 @@
     <clipPath id="cardClip">
       <rect width="255" height="142" rx="12"/>
     </clipPath>
-    <!-- Live request packet paths -->
-    <path id="hop1" d="M 303 153 L 331 153"/>
-    <path id="hop2" d="M 586 153 L 614 153"/>
-    <path id="hop3" d="M 869 153 L 897 153"/>
-    <path id="headerRail" d="M 48 56 L 1152 56"/>
   </defs>
 
   <style>
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    /* Resting hidden state for traveling pulses so reduced-motion stays crisp and static */
+    .rail-pulse, .hop-pulse { opacity: 0; }
+
     @media (prefers-reduced-motion: no-preference) {
-      @keyframes stageBar {
-        0%, 100% { opacity: 0.45; }
-        12%, 26% { opacity: 1; }
+      /* Single synchronized 6s master timeline across rail, cards, and connector handoffs */
+      @keyframes railSweep {
+        0% { stroke-dashoffset: 1104; opacity: 0; }
+        5% { opacity: 1; }
+        95% { opacity: 1; }
+        100% { stroke-dashoffset: -120; opacity: 0; }
       }
-      @keyframes stageRing {
-        0%, 100% { stroke-opacity: 0.34; }
-        12%, 26% { stroke-opacity: 0.9; }
+      @keyframes stage1 { 0%, 24% { opacity: 1; stroke-opacity: 0.92; } 30%, 100% { opacity: 0.42; stroke-opacity: 0.34; } }
+      @keyframes stage2 { 0%, 21% { opacity: 0.42; stroke-opacity: 0.34; } 26%, 49% { opacity: 1; stroke-opacity: 0.92; } 55%, 100% { opacity: 0.42; stroke-opacity: 0.34; } }
+      @keyframes stage3 { 0%, 46% { opacity: 0.42; stroke-opacity: 0.34; } 51%, 74% { opacity: 1; stroke-opacity: 0.92; } 80%, 100% { opacity: 0.42; stroke-opacity: 0.34; } }
+      @keyframes stage4 { 0%, 71% { opacity: 0.42; stroke-opacity: 0.34; } 76%, 96% { opacity: 1; stroke-opacity: 0.92; } 100% { opacity: 0.42; stroke-opacity: 0.34; } }
+
+      @keyframes hop1Flow {
+        0%, 20% { opacity: 0; stroke-dashoffset: 24; }
+        23% { opacity: 1; }
+        29% { opacity: 1; stroke-dashoffset: -14; }
+        32%, 100% { opacity: 0; }
       }
-      .bar-1 { animation: stageBar 6s ease-in-out 0s infinite; }
-      .bar-2 { animation: stageBar 6s ease-in-out 1.5s infinite; }
-      .bar-3 { animation: stageBar 6s ease-in-out 3s infinite; }
-      .bar-4 { animation: stageBar 6s ease-in-out 4.5s infinite; }
-      .ring-1 { animation: stageRing 6s ease-in-out 0s infinite; }
-      .ring-2 { animation: stageRing 6s ease-in-out 1.5s infinite; }
-      .ring-3 { animation: stageRing 6s ease-in-out 3s infinite; }
-      .ring-4 { animation: stageRing 6s ease-in-out 4.5s infinite; }
+      @keyframes hop2Flow {
+        0%, 45% { opacity: 0; stroke-dashoffset: 24; }
+        48% { opacity: 1; }
+        54% { opacity: 1; stroke-dashoffset: -14; }
+        57%, 100% { opacity: 0; }
+      }
+      @keyframes hop3Flow {
+        0%, 70% { opacity: 0; stroke-dashoffset: 24; }
+        73% { opacity: 1; }
+        79% { opacity: 1; stroke-dashoffset: -14; }
+        82%, 100% { opacity: 0; }
+      }
+
+      .rail-pulse { animation: railSweep 6s linear infinite; }
+      .s1 { animation: stage1 6s ease-in-out infinite; }
+      .s2 { animation: stage2 6s ease-in-out infinite; }
+      .s3 { animation: stage3 6s ease-in-out infinite; }
+      .s4 { animation: stage4 6s ease-in-out infinite; }
+      .h1 { animation: hop1Flow 6s linear infinite; }
+      .h2 { animation: hop2Flow 6s linear infinite; }
+      .h3 { animation: hop3Flow 6s linear infinite; }
     }
   </style>
 
   <rect x="0.75" y="0.75" width="1198.5" height="258.5" rx="16" fill="url(#archBg)" stroke="#1E293B" stroke-width="1.5"/>
 
-  <!-- Title + animated rail dot -->
+  <!-- Header + pure-CSS synchronized rail sweep -->
   <text x="48" y="42" class="mono" font-size="11.5" font-weight="700" fill="#38BDF8" letter-spacing="1.6">REFERENCE ARCHITECTURE</text>
-  <text x="1152" y="42" text-anchor="end" class="mono" font-size="11" fill="#64748B">LIVE REQUEST FLOW · CLIENT → AGENTS → STORAGE</text>
-  <line x1="48" y1="56" x2="1152" y2="56" stroke="#1E293B" stroke-width="1"/>
-  <circle r="2.6" fill="#38BDF8">
-    <animateMotion dur="6s" repeatCount="indefinite">
-      <mpath href="#headerRail"/>
-    </animateMotion>
-  </circle>
+  <text x="1152" y="42" text-anchor="end" class="mono" font-size="11" fill="#64748B">REQUEST FLOW · CLIENT → API → AGENTS → STORAGE</text>
+  <line x1="48" y1="56" x2="1152" y2="56" stroke="#1E293B" stroke-width="1.2"/>
+  <path class="rail-pulse" d="M 48 56 L 1152 56" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-dasharray="96 1200"/>
 
   <!-- Box 1: Client -->
   <g transform="translate(48, 82)">
     <g clip-path="url(#cardClip)">
       <rect width="255" height="142" fill="#0F172A"/>
-      <rect class="bar-1" width="255" height="4" fill="#38BDF8"/>
+      <rect class="s1" width="255" height="4" fill="#38BDF8"/>
     </g>
-    <rect class="ring-1" width="255" height="142" rx="12" fill="none" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.3"/>
+    <rect class="s1" width="255" height="142" rx="12" fill="none" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.3"/>
     <text x="20" y="34" class="mono" font-size="11" font-weight="700" fill="#38BDF8" letter-spacing="0.8">01 · CLIENT &amp; STREAMING</text>
     <text x="20" y="64" class="sans" font-size="14" font-weight="600" fill="#F1F5F9">Next.js · React · TypeScript</text>
     <text x="20" y="88" class="mono" font-size="11.5" fill="#94A3B8">• TanStack AI / Query</text>
@@ -66,22 +83,17 @@
     <text x="20" y="128" class="mono" font-size="11.5" fill="#94A3B8">• Real-time SSE / WebSockets</text>
   </g>
 
-  <!-- Connector 1 -> 2 + live packet -->
-  <line x1="307" y1="153" x2="326" y2="153" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowHead)"/>
-  <circle r="3.4" fill="#38BDF8" fill-opacity="0.9">
-    <animateMotion dur="1.6s" repeatCount="indefinite" begin="0s">
-      <mpath href="#hop1"/>
-    </animateMotion>
-    <animate attributeName="opacity" values="0;1;1;0" dur="1.6s" repeatCount="indefinite" begin="0s"/>
-  </circle>
+  <!-- Connector 1 -> 2 (strictly clear of borders & arrowhead) -->
+  <line x1="307" y1="153" x2="326" y2="153" stroke="#475569" stroke-width="1.6" marker-end="url(#arrowHead)"/>
+  <path class="hop-pulse h1" d="M 307 153 L 323 153" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="10 30"/>
 
   <!-- Box 2: API & Orchestration -->
   <g transform="translate(331, 82)">
     <g clip-path="url(#cardClip)">
       <rect width="255" height="142" fill="#0F172A"/>
-      <rect class="bar-2" width="255" height="4" fill="#818CF8"/>
+      <rect class="s2" width="255" height="4" fill="#818CF8"/>
     </g>
-    <rect class="ring-2" width="255" height="142" rx="12" fill="none" stroke="#818CF8" stroke-opacity="0.42" stroke-width="1.3"/>
+    <rect class="s2" width="255" height="142" rx="12" fill="none" stroke="#818CF8" stroke-opacity="0.42" stroke-width="1.3"/>
     <text x="20" y="34" class="mono" font-size="11" font-weight="700" fill="#A5B4FC" letter-spacing="0.8">02 · API &amp; ORCHESTRATION</text>
     <text x="20" y="64" class="sans" font-size="14" font-weight="600" fill="#F1F5F9">Node.js · FastAPI · tRPC</text>
     <text x="20" y="88" class="mono" font-size="11.5" fill="#94A3B8">• Multi-tenant Auth &amp; RBAC</text>
@@ -89,22 +101,17 @@
     <text x="20" y="128" class="mono" font-size="11.5" fill="#94A3B8">• Event-driven Pub/Sub</text>
   </g>
 
-  <!-- Connector 2 -> 3 + live packet -->
-  <line x1="590" y1="153" x2="609" y2="153" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowHead)"/>
-  <circle r="3.4" fill="#818CF8" fill-opacity="0.9">
-    <animateMotion dur="1.6s" repeatCount="indefinite" begin="0.5s">
-      <mpath href="#hop2"/>
-    </animateMotion>
-    <animate attributeName="opacity" values="0;1;1;0" dur="1.6s" repeatCount="indefinite" begin="0.5s"/>
-  </circle>
+  <!-- Connector 2 -> 3 -->
+  <line x1="590" y1="153" x2="609" y2="153" stroke="#475569" stroke-width="1.6" marker-end="url(#arrowHead)"/>
+  <path class="hop-pulse h2" d="M 590 153 L 606 153" stroke="#A5B4FC" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="10 30"/>
 
   <!-- Box 3: AI & Agent Layer -->
   <g transform="translate(614, 82)">
     <g clip-path="url(#cardClip)">
       <rect width="255" height="142" fill="#0F172A"/>
-      <rect class="bar-3" width="255" height="4" fill="#34D399"/>
+      <rect class="s3" width="255" height="4" fill="#34D399"/>
     </g>
-    <rect class="ring-3" width="255" height="142" rx="12" fill="none" stroke="#34D399" stroke-opacity="0.42" stroke-width="1.3"/>
+    <rect class="s3" width="255" height="142" rx="12" fill="none" stroke="#34D399" stroke-opacity="0.42" stroke-width="1.3"/>
     <text x="20" y="34" class="mono" font-size="11" font-weight="700" fill="#6EE7B7" letter-spacing="0.8">03 · AI &amp; AGENT LAYER</text>
     <text x="20" y="64" class="sans" font-size="14" font-weight="600" fill="#F1F5F9">LangGraph · MCP Servers</text>
     <text x="20" y="88" class="mono" font-size="11.5" fill="#94A3B8">• Multi-LLM Routing</text>
@@ -112,22 +119,17 @@
     <text x="20" y="128" class="mono" font-size="11.5" fill="#94A3B8">• RAG &amp; Vector Pipelines</text>
   </g>
 
-  <!-- Connector 3 -> 4 + live packet -->
-  <line x1="873" y1="153" x2="892" y2="153" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowHead)"/>
-  <circle r="3.4" fill="#34D399" fill-opacity="0.9">
-    <animateMotion dur="1.6s" repeatCount="indefinite" begin="1s">
-      <mpath href="#hop3"/>
-    </animateMotion>
-    <animate attributeName="opacity" values="0;1;1;0" dur="1.6s" repeatCount="indefinite" begin="1s"/>
-  </circle>
+  <!-- Connector 3 -> 4 -->
+  <line x1="873" y1="153" x2="892" y2="153" stroke="#475569" stroke-width="1.6" marker-end="url(#arrowHead)"/>
+  <path class="hop-pulse h3" d="M 873 153 L 889 153" stroke="#6EE7B7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="10 30"/>
 
   <!-- Box 4: Data & Infra -->
   <g transform="translate(897, 82)">
     <g clip-path="url(#cardClip)">
       <rect width="255" height="142" fill="#0F172A"/>
-      <rect class="bar-4" width="255" height="4" fill="#FBBF24"/>
+      <rect class="s4" width="255" height="4" fill="#FBBF24"/>
     </g>
-    <rect class="ring-4" width="255" height="142" rx="12" fill="none" stroke="#FBBF24" stroke-opacity="0.42" stroke-width="1.3"/>
+    <rect class="s4" width="255" height="142" rx="12" fill="none" stroke="#FBBF24" stroke-opacity="0.42" stroke-width="1.3"/>
     <text x="20" y="34" class="mono" font-size="11" font-weight="700" fill="#FCD34D" letter-spacing="0.8">04 · DATA &amp; INFRA</text>
     <text x="20" y="64" class="sans" font-size="14" font-weight="600" fill="#F1F5F9">PostgreSQL · Redis · AWS</text>
     <text x="20" y="88" class="mono" font-size="11.5" fill="#94A3B8">• Prisma / Sequelize ORM</text>
