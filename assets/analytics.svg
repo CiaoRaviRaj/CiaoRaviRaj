@@ -29,22 +29,22 @@
 
   <rect x="0.75" y="0.75" width="1198.5" height="366.5" rx="16" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
 
-  <!-- Section header (uses last real push date instead of today's date to avoid 365 empty commits/yr) -->
+  <!-- Section header -->
   <text x="48" y="42" class="mono" font-size="11.5" font-weight="700" fill="#38BDF8" letter-spacing="1.6">GITHUB ANALYTICS</text>
   <text x="1152" y="42" text-anchor="end" class="mono" font-size="11" fill="#64748B">LAST PUSH AUG 20, 2026 · AUTO-SYNCED</text>
   <line x1="48" y1="56" x2="1152" y2="56" stroke="#1E293B" stroke-width="1.2"/>
   <path class="rail-pulse" d="M 48 56 L 1152 56" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-dasharray="96 1200"/>
 
-  <!-- 4 Symmetric KPI Cards (48 + 4*261 + 3*20 = 1152px exact) -->
+  <!-- 4 Symmetric KPI Cards -->
   <g transform="translate(48, 76)">
     <g clip-path="url(#kpiClip)">
       <rect width="261" height="74" fill="#0F172A"/>
       <rect width="261" height="3" fill="#38BDF8" fill-opacity="0.9"/>
     </g>
     <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
-    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">PUBLIC REPOS</text>
-    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">52</text>
-    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#38BDF8">all public</text>
+    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">CONTRIBUTIONS</text>
+    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">627</text>
+    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#38BDF8">last 12 months</text>
   </g>
 
   <g transform="translate(329, 76)">
@@ -53,9 +53,9 @@
       <rect width="261" height="3" fill="#34D399" fill-opacity="0.9"/>
     </g>
     <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
-    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">ORIGINAL BUILDS</text>
-    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">41</text>
-    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#34D399">non-fork</text>
+    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">COMMITS</text>
+    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">462</text>
+    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#34D399">all repos</text>
   </g>
 
   <g transform="translate(610, 76)">
@@ -64,9 +64,9 @@
       <rect width="261" height="3" fill="#818CF8" fill-opacity="0.9"/>
     </g>
     <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
-    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">ON GITHUB</text>
-    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">6+ yrs</text>
-    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#A5B4FC">since Sep 2020</text>
+    <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">PRs &amp; REVIEWS</text>
+    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">154</text>
+    <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#A5B4FC">last 12 months</text>
   </g>
 
   <g transform="translate(891, 76)">
@@ -80,13 +80,12 @@
     <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#FCD34D">42.8% share</text>
   </g>
 
-  <!-- Bottom Left Card: Language Distribution (h=172 -> exact 24px bottom pad below row 3) -->
+  <!-- Bottom Left Card: Language Distribution -->
   <g transform="translate(48, 168)">
     <rect width="542" height="172" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
     <text x="26" y="30" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8" letter-spacing="1.2">TOP LANGUAGES</text>
     <text x="516" y="30" text-anchor="end" class="mono" font-size="10" fill="#64748B">NON-FORK REPOS</text>
 
-    <!-- Proportional stacked bar -->
     <g transform="translate(26, 48)" clip-path="url(#barClip)">
       <rect width="490" height="12" fill="#1E293B"/>
       <rect x="0.0" y="0" width="205.7" height="12" fill="#FACC15"/>
@@ -97,7 +96,6 @@
       <rect x="484.0" y="0" width="6.0" height="12" fill="#F472B6"/>
     </g>
 
-    <!-- 2-column legend -->
     <circle cx="31" cy="88" r="4.5" fill="#FACC15"/>
     <text x="44" y="92" class="mono" font-size="12" font-weight="600" fill="#E2E8F0">JavaScript</text>
     <text x="256" y="92" text-anchor="end" class="mono" font-size="12" fill="#94A3B8">42.8%</text>
@@ -118,26 +116,81 @@
     <text x="516" y="148" text-anchor="end" class="mono" font-size="12" fill="#94A3B8">0.4%</text>
   </g>
 
-  <!-- Bottom Right Card: Recently Active Repositories (h=172 -> exact 24px bottom pad below row 3) -->
+  <!-- Bottom Right Card: 12-Month Velocity (Commits + PRs & Reviews) -->
   <g transform="translate(610, 168)">
     <rect width="542" height="172" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
-    <text x="26" y="30" class="mono" font-size="10.5" font-weight="700" fill="#34D399" letter-spacing="1.2">RECENTLY ACTIVE</text>
-    <text x="516" y="30" text-anchor="end" class="mono" font-size="10" fill="#64748B">LAST PUSHED</text>
-
-    <rect x="26" y="48" width="490" height="28" rx="7" fill="#020617" fill-opacity="0.65" stroke="#1E293B" stroke-width="1"/>
-    <circle cx="42" cy="62" r="3.5" fill="#34D399"/>
-    <text x="55" y="66" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">fast-api-docs</text>
-    <text x="382" y="66" text-anchor="end" class="mono" font-size="10.5" fill="#34D399">Python</text>
-    <text x="502" y="66" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">2026-08-20</text>
-    <rect x="26" y="84" width="490" height="28" rx="7" fill="#020617" fill-opacity="0.65" stroke="#1E293B" stroke-width="1"/>
-    <circle cx="42" cy="98" r="3.5" fill="#34D399"/>
-    <text x="55" y="102" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">deep-research-ai</text>
-    <text x="382" y="102" text-anchor="end" class="mono" font-size="10.5" fill="#34D399">Python</text>
-    <text x="502" y="102" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">2026-06-29</text>
-    <rect x="26" y="120" width="490" height="28" rx="7" fill="#020617" fill-opacity="0.65" stroke="#1E293B" stroke-width="1"/>
-    <circle cx="42" cy="134" r="3.5" fill="#38BDF8"/>
-    <text x="55" y="138" class="mono" font-size="11.5" font-weight="600" fill="#E2E8F0">myProtfolio</text>
-    <text x="382" y="138" text-anchor="end" class="mono" font-size="10.5" fill="#38BDF8">TypeScript</text>
-    <text x="502" y="138" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">2026-01-29</text>
+    <text x="26" y="30" class="mono" font-size="10.5" font-weight="700" fill="#34D399" letter-spacing="1.2">12-MONTH VELOCITY</text>
+    <text x="516" y="30" text-anchor="end" class="mono" font-size="10" fill="#64748B">626 TOTAL · PEAK SEP (214)</text>
+    <circle cx="31" cy="48" r="3" fill="#34D399"/>
+    <text x="39" y="51.5" class="mono" font-size="9.5" fill="#94A3B8">Commits</text>
+    <circle cx="97" cy="48" r="3" fill="#818CF8"/>
+    <text x="105" y="51.5" class="mono" font-size="9.5" fill="#94A3B8">PRs &amp; Reviews</text>
+    <line x1="26" y1="132" x2="516" y2="132" stroke="#1E293B" stroke-width="1"/>
+    <clipPath id="mclip0"><rect x="31" y="126" width="28" height="6" rx="5"/></clipPath>
+    <g clip-path="url(#mclip0)">
+      <rect x="31" y="126" width="28" height="6" fill="#0EA5E9" fill-opacity="0.52"/>
+    </g>
+    <text x="45" y="121" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">4</text>
+    <text x="45" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Jan</text>
+    <rect x="72" y="129" width="28" height="3" rx="1.5" fill="#1E293B"/>
+    <text x="86" y="124" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#475569">0</text>
+    <text x="86" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Feb</text>
+    <rect x="113" y="129" width="28" height="3" rx="1.5" fill="#1E293B"/>
+    <text x="127" y="124" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#475569">0</text>
+    <text x="127" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Mar</text>
+    <rect x="154" y="129" width="28" height="3" rx="1.5" fill="#1E293B"/>
+    <text x="168" y="124" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#475569">0</text>
+    <text x="168" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Apr</text>
+    <clipPath id="mclip4"><rect x="195" y="126" width="28" height="6" rx="5"/></clipPath>
+    <g clip-path="url(#mclip4)">
+      <rect x="195" y="126" width="28" height="6" fill="#0EA5E9" fill-opacity="0.52"/>
+    </g>
+    <text x="209" y="121" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">6</text>
+    <text x="209" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">May</text>
+    <clipPath id="mclip5"><rect x="236" y="122" width="28" height="10" rx="5"/></clipPath>
+    <g clip-path="url(#mclip5)">
+      <rect x="236" y="122" width="28" height="10" fill="#0EA5E9" fill-opacity="0.52"/>
+    </g>
+    <text x="250" y="117" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">36</text>
+    <text x="250" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Jun</text>
+    <clipPath id="mclip6"><rect x="277" y="114" width="28" height="18" rx="5"/></clipPath>
+    <g clip-path="url(#mclip6)">
+      <rect x="277" y="114" width="28" height="18" fill="#0EA5E9" fill-opacity="0.52"/>
+    </g>
+    <text x="291" y="109" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">63</text>
+    <text x="291" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Jul</text>
+    <clipPath id="mclip7"><rect x="318" y="126" width="28" height="6" rx="5"/></clipPath>
+    <g clip-path="url(#mclip7)">
+      <rect x="318" y="126" width="28" height="6" fill="#0EA5E9" fill-opacity="0.52"/>
+    </g>
+    <text x="332" y="121" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">20</text>
+    <text x="332" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Aug</text>
+    <clipPath id="mclip8"><rect x="359" y="70" width="28" height="62" rx="5"/></clipPath>
+    <g clip-path="url(#mclip8)">
+      <rect x="359" y="83" width="28" height="49" fill="#34D399" fill-opacity="0.95"/>
+      <rect x="359" y="70" width="28" height="13" fill="#A78BFA" fill-opacity="0.95"/>
+    </g>
+    <text x="373" y="64" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6EE7B7">214</text>
+    <text x="373" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#F8FAFC">Sep</text>
+    <clipPath id="mclip9"><rect x="400" y="82" width="28" height="50" rx="5"/></clipPath>
+    <g clip-path="url(#mclip9)">
+      <rect x="400" y="102" width="28" height="30" fill="#0EA5E9" fill-opacity="0.52"/>
+      <rect x="400" y="82" width="28" height="20" fill="#818CF8" fill-opacity="0.62"/>
+    </g>
+    <text x="414" y="77" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">174</text>
+    <text x="414" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Oct</text>
+    <clipPath id="mclip10"><rect x="441" y="103" width="28" height="29" rx="5"/></clipPath>
+    <g clip-path="url(#mclip10)">
+      <rect x="441" y="114" width="28" height="18" fill="#0EA5E9" fill-opacity="0.52"/>
+      <rect x="441" y="103" width="28" height="11" fill="#818CF8" fill-opacity="0.62"/>
+    </g>
+    <text x="455" y="98" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">101</text>
+    <text x="455" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Nov</text>
+    <clipPath id="mclip11"><rect x="482" y="126" width="28" height="6" rx="5"/></clipPath>
+    <g clip-path="url(#mclip11)">
+      <rect x="482" y="126" width="28" height="6" fill="#0EA5E9" fill-opacity="0.52"/>
+    </g>
+    <text x="496" y="121" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">8</text>
+    <text x="496" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Dec</text>
   </g>
 </svg>
