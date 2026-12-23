@@ -1,0 +1,72 @@
+<svg width="584" height="206" viewBox="0 0 584 206" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="spur_ai_live_chat_bot — Multi-channel AI live chat engine with SSE streaming and persistent history">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="584" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 20) scale(240 120)">
+      <stop stop-color="#818CF8" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shim" x1="0" y1="0" x2="140" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C7D2FE" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#C7D2FE" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect x="0.75" y="0.75" width="582.5" height="204.5" rx="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .shim { opacity: 0; transform: translateX(-160px); }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes shimmer {
+        0%, 74% { opacity: 0; transform: translateX(-160px); }
+        80% { opacity: 1; }
+        96% { opacity: 1; }
+        100% { opacity: 0; transform: translateX(620px); }
+      }
+      .shim { animation: shimmer 8s ease-in-out 1.4s infinite; }
+    }
+  </style>
+  <g clip-path="url(#clip)">
+    <rect width="584" height="206" fill="url(#bg)"/>
+    <rect width="584" height="206" fill="url(#glow)"/>
+    <rect width="584" height="3" fill="#818CF8" fill-opacity="0.9"/>
+    <rect class="shim" x="0" y="0" width="140" height="3" fill="url(#shim)"/>
+
+    <!-- Category pill -->
+    <rect x="26" y="24" width="136" height="22" rx="11" fill="#1E1B4B" fill-opacity="0.85" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="94" y="38.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#C7D2FE" letter-spacing="0.8">OMNICHANNEL AI</text>
+
+    <!-- Corner link icon -->
+    <path d="M546 37 L555 28 M548 28 H555 V35" stroke="#A5B4FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Title & description -->
+    <text x="26" y="78" class="mono" font-size="19" font-weight="700" fill="#F8FAFC">spur_ai_live_chat_bot</text>
+    <text x="26" y="103" class="sans" font-size="13.5" fill="#94A3B8">Multi-channel AI live chat engine (Web, WhatsApp, IG, FB)</text>
+    <text x="26" y="122" class="sans" font-size="13.5" fill="#94A3B8">with SSE streaming, JWT auth, and persistent history.</text>
+
+    <!-- Tech pills -->
+    <g transform="translate(26, 138)">
+      <rect x="0" y="0" width="88" height="22" rx="6" fill="#020617" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+      <text x="44" y="14.5" text-anchor="middle" class="mono" font-size="10.5" fill="#CBD5E1">Next.js 16</text>
+      <rect x="96" y="0" width="96" height="22" rx="6" fill="#020617" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+      <text x="144" y="14.5" text-anchor="middle" class="mono" font-size="10.5" fill="#CBD5E1">TanStack AI</text>
+      <rect x="200" y="0" width="88" height="22" rx="6" fill="#020617" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+      <text x="244" y="14.5" text-anchor="middle" class="mono" font-size="10.5" fill="#CBD5E1">Gemini 2.5</text>
+      <rect x="296" y="0" width="66" height="22" rx="6" fill="#020617" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+      <text x="329" y="14.5" text-anchor="middle" class="mono" font-size="10.5" fill="#CBD5E1">Prisma</text>
+      <rect x="370" y="0" width="58" height="22" rx="6" fill="#020617" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+      <text x="399" y="14.5" text-anchor="middle" class="mono" font-size="10.5" fill="#CBD5E1">Redis</text>
+    </g>
+
+    <!-- Bottom divider & CTA -->
+    <line x1="26" y1="173" x2="558" y2="173" stroke="#1E293B" stroke-width="1"/>
+    <text x="26" y="191" class="mono" font-size="11" font-weight="600" fill="#A5B4FC">Explore Repository →</text>
+    <text x="558" y="191" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">TypeScript · Docker</text>
+  </g>
+  <rect x="0.75" y="0.75" width="582.5" height="204.5" rx="14" stroke="#1E293B" stroke-width="1.5"/>
+</svg>

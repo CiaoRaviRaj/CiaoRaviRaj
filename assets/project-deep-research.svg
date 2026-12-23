@@ -1,0 +1,72 @@
+<svg width="584" height="206" viewBox="0 0 584 206" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="deep-research-ai — Modular-monolith Deep Research platform with real-time agent telemetry streamed over SSE">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="584" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 20) scale(240 120)">
+      <stop stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shim" x1="0" y1="0" x2="140" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect x="0.75" y="0.75" width="582.5" height="204.5" rx="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .shim { opacity: 0; transform: translateX(-160px); }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes shimmer {
+        0%, 74% { opacity: 0; transform: translateX(-160px); }
+        80% { opacity: 1; }
+        96% { opacity: 1; }
+        100% { opacity: 0; transform: translateX(620px); }
+      }
+      .shim { animation: shimmer 8s ease-in-out 0s infinite; }
+    }
+  </style>
+  <g clip-path="url(#clip)">
+    <rect width="584" height="206" fill="url(#bg)"/>
+    <rect width="584" height="206" fill="url(#glow)"/>
+    <rect width="584" height="3" fill="#38BDF8" fill-opacity="0.9"/>
+    <rect class="shim" x="0" y="0" width="140" height="3" fill="url(#shim)"/>
+
+    <!-- Category pill -->
+    <rect x="26" y="24" width="150" height="22" rx="11" fill="#082F49" fill-opacity="0.75" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="101" y="38.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#7DD3FC" letter-spacing="0.8">MULTI-AGENT · SSE</text>
+
+    <!-- Corner link icon -->
+    <path d="M546 37 L555 28 M548 28 H555 V35" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Title & description -->
+    <text x="26" y="78" class="mono" font-size="19" font-weight="700" fill="#F8FAFC">deep-research-ai</text>
+    <text x="26" y="103" class="sans" font-size="13.5" fill="#94A3B8">Modular-monolith Deep Research platform with real-time</text>
+    <text x="26" y="122" class="sans" font-size="13.5" fill="#94A3B8">LangGraph agent telemetry streamed over SSE.</text>
+
+    <!-- Tech pills -->
+    <g transform="translate(26, 138)">
+      <rect x="0" y="0" width="70" height="22" rx="6" fill="#020617" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+      <text x="35" y="14.5" text-anchor="middle" class="mono" font-size="10.5" fill="#CBD5E1">FastAPI</text>
+      <rect x="78" y="0" width="82" height="22" rx="6" fill="#020617" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+      <text x="119" y="14.5" text-anchor="middle" class="mono" font-size="10.5" fill="#CBD5E1">LangGraph</text>
+      <rect x="168" y="0" width="70" height="22" rx="6" fill="#020617" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+      <text x="203" y="14.5" text-anchor="middle" class="mono" font-size="10.5" fill="#CBD5E1">Next.js</text>
+      <rect x="246" y="0" width="90" height="22" rx="6" fill="#020617" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+      <text x="291" y="14.5" text-anchor="middle" class="mono" font-size="10.5" fill="#CBD5E1">PostgreSQL</text>
+      <rect x="344" y="0" width="58" height="22" rx="6" fill="#020617" fill-opacity="0.7" stroke="#1E293B" stroke-width="1"/>
+      <text x="373" y="14.5" text-anchor="middle" class="mono" font-size="10.5" fill="#CBD5E1">Redis</text>
+    </g>
+
+    <!-- Bottom divider & CTA -->
+    <line x1="26" y1="173" x2="558" y2="173" stroke="#1E293B" stroke-width="1"/>
+    <text x="26" y="191" class="mono" font-size="11" font-weight="600" fill="#38BDF8">Watch Loom Demo →</text>
+    <text x="558" y="191" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">Python · Clean Arch</text>
+  </g>
+  <rect x="0.75" y="0.75" width="582.5" height="204.5" rx="14" stroke="#1E293B" stroke-width="1.5"/>
+</svg>

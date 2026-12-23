@@ -1,0 +1,140 @@
+<svg width="1200" height="316" viewBox="0 0 1200 316" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tech Stack Matrix grouped across AI &amp; Agents, Languages, Backend &amp; APIs, Data &amp; Storage, Frontend, and Cloud &amp; DevOps">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="316" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#0D1321"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="314.5" rx="16" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="42" class="mono" font-size="11.5" font-weight="700" fill="#818CF8" letter-spacing="1.6">TECH STACK</text>
+  <text x="1152" y="42" text-anchor="end" class="mono" font-size="11" fill="#64748B">PRODUCTION TOOLS &amp; FRAMEWORKS</text>
+  <line x1="48" y1="56" x2="1152" y2="56" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Row 1: AI & Agents -->
+  <g transform="translate(48, 72)">
+    <circle cx="6" cy="14" r="3.5" fill="#34D399"/>
+    <text x="20" y="18" class="mono" font-size="11" font-weight="700" fill="#CBD5E1" letter-spacing="0.8">AI &amp; AGENTS</text>
+    <g transform="translate(190, 0)">
+      <rect x="0" y="0" width="96" height="28" rx="7" fill="#0F172A" stroke="#34D399" stroke-opacity="0.32" stroke-width="1"/>
+      <text x="48" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#E2E8F0">LangChain</text>
+      <rect x="106" y="0" width="96" height="28" rx="7" fill="#0F172A" stroke="#34D399" stroke-opacity="0.32" stroke-width="1"/>
+      <text x="154" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#E2E8F0">LangGraph</text>
+      <rect x="212" y="0" width="118" height="28" rx="7" fill="#0F172A" stroke="#34D399" stroke-opacity="0.32" stroke-width="1"/>
+      <text x="271" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#E2E8F0">MCP Servers</text>
+      <rect x="340" y="0" width="84" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="382" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">OpenAI</text>
+      <rect x="434" y="0" width="84" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="476" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">Gemini</text>
+      <rect x="528" y="0" width="128" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="592" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">RAG / pgvector</text>
+      <rect x="666" y="0" width="90" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="711" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">PyTorch</text>
+    </g>
+  </g>
+  <line x1="48" y1="110" x2="1152" y2="110" stroke="#1E293B" stroke-opacity="0.55" stroke-width="1"/>
+
+  <!-- Row 2: Languages -->
+  <g transform="translate(48, 118)">
+    <circle cx="6" cy="14" r="3.5" fill="#38BDF8"/>
+    <text x="20" y="18" class="mono" font-size="11" font-weight="700" fill="#CBD5E1" letter-spacing="0.8">LANGUAGES</text>
+    <g transform="translate(190, 0)">
+      <rect x="0" y="0" width="106" height="28" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+      <text x="53" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#E2E8F0">TypeScript</text>
+      <rect x="116" y="0" width="106" height="28" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+      <text x="169" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#E2E8F0">JavaScript</text>
+      <rect x="232" y="0" width="84" height="28" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+      <text x="274" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#E2E8F0">Python</text>
+      <rect x="326" y="0" width="66" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="359" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">SQL</text>
+    </g>
+  </g>
+  <line x1="48" y1="156" x2="1152" y2="156" stroke="#1E293B" stroke-opacity="0.55" stroke-width="1"/>
+
+  <!-- Row 3: Backend & APIs -->
+  <g transform="translate(48, 164)">
+    <circle cx="6" cy="14" r="3.5" fill="#818CF8"/>
+    <text x="20" y="18" class="mono" font-size="11" font-weight="700" fill="#CBD5E1" letter-spacing="0.8">BACKEND &amp; APIs</text>
+    <g transform="translate(190, 0)">
+      <rect x="0" y="0" width="88" height="28" rx="7" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.32" stroke-width="1"/>
+      <text x="44" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#E2E8F0">Node.js</text>
+      <rect x="98" y="0" width="86" height="28" rx="7" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.32" stroke-width="1"/>
+      <text x="141" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#E2E8F0">FastAPI</text>
+      <rect x="194" y="0" width="98" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="243" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">Express.js</text>
+      <rect x="302" y="0" width="72" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="338" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">tRPC</text>
+      <rect x="384" y="0" width="106" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="437" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">Socket.io</text>
+      <rect x="500" y="0" width="124" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="562" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">SSE Streaming</text>
+      <rect x="634" y="0" width="94" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="681" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">Sails.js</text>
+    </g>
+  </g>
+  <line x1="48" y1="202" x2="1152" y2="202" stroke="#1E293B" stroke-opacity="0.55" stroke-width="1"/>
+
+  <!-- Row 4: Data & Storage -->
+  <g transform="translate(48, 210)">
+    <circle cx="6" cy="14" r="3.5" fill="#FBBF24"/>
+    <text x="20" y="18" class="mono" font-size="11" font-weight="700" fill="#CBD5E1" letter-spacing="0.8">DATA &amp; STORAGE</text>
+    <g transform="translate(190, 0)">
+      <rect x="0" y="0" width="106" height="28" rx="7" fill="#0F172A" stroke="#FBBF24" stroke-opacity="0.32" stroke-width="1"/>
+      <text x="53" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#E2E8F0">PostgreSQL</text>
+      <rect x="116" y="0" width="92" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="162" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">MongoDB</text>
+      <rect x="218" y="0" width="76" height="28" rx="7" fill="#0F172A" stroke="#FBBF24" stroke-opacity="0.32" stroke-width="1"/>
+      <text x="256" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#E2E8F0">Redis</text>
+      <rect x="304" y="0" width="78" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="343" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">MySQL</text>
+      <rect x="392" y="0" width="80" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="432" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">Prisma</text>
+      <rect x="482" y="0" width="96" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="530" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">Sequelize</text>
+      <rect x="588" y="0" width="96" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="636" y="18" text-anchor="middle" class="mono" font-size="11.5" fill="#CBD5E1">Supabase</text>
+    </g>
+  </g>
+  <line x1="48" y1="248" x2="1152" y2="248" stroke="#1E293B" stroke-opacity="0.55" stroke-width="1"/>
+
+  <!-- Row 5: Frontend & Cloud (split cleanly side by side) -->
+  <g transform="translate(48, 258)">
+    <circle cx="6" cy="14" r="3.5" fill="#F472B6"/>
+    <text x="20" y="18" class="mono" font-size="11" font-weight="700" fill="#CBD5E1" letter-spacing="0.8">FRONTEND</text>
+    <g transform="translate(110, 0)">
+      <rect x="0" y="0" width="76" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="38" y="18" text-anchor="middle" class="mono" font-size="11" fill="#E2E8F0">Next.js</text>
+      <rect x="84" y="0" width="66" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="117" y="18" text-anchor="middle" class="mono" font-size="11" fill="#E2E8F0">React</text>
+      <rect x="158" y="0" width="92" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="204" y="18" text-anchor="middle" class="mono" font-size="11" fill="#CBD5E1">Tailwind</text>
+      <rect x="258" y="0" width="96" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="306" y="18" text-anchor="middle" class="mono" font-size="11" fill="#CBD5E1">TanStack</text>
+      <rect x="362" y="0" width="84" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="404" y="18" text-anchor="middle" class="mono" font-size="11" fill="#CBD5E1">Zustand</text>
+    </g>
+
+    <g transform="translate(612, 0)">
+      <circle cx="6" cy="14" r="3.5" fill="#60A5FA"/>
+      <text x="20" y="18" class="mono" font-size="11" font-weight="700" fill="#CBD5E1" letter-spacing="0.8">CLOUD</text>
+      <g transform="translate(88, 0)">
+        <rect x="0" y="0" width="76" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <text x="38" y="18" text-anchor="middle" class="mono" font-size="11" fill="#E2E8F0">Docker</text>
+        <rect x="84" y="0" width="58" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <text x="113" y="18" text-anchor="middle" class="mono" font-size="11" fill="#E2E8F0">AWS</text>
+        <rect x="150" y="0" width="74" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <text x="187" y="18" text-anchor="middle" class="mono" font-size="11" fill="#CBD5E1">Stripe</text>
+        <rect x="232" y="0" width="72" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <text x="268" y="18" text-anchor="middle" class="mono" font-size="11" fill="#CBD5E1">Nginx</text>
+        <rect x="312" y="0" width="72" height="28" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+        <text x="348" y="18" text-anchor="middle" class="mono" font-size="11" fill="#CBD5E1">CI/CD</text>
+      </g>
+    </g>
+  </g>
+</svg>

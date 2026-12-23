@@ -1,0 +1,78 @@
+<svg width="1200" height="292" viewBox="0 0 1200 292" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Career Experience Timeline — Zignuts Technolab and PeopleMatic Labs">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="292" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#0D1321"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0" y1="90" x2="0" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .radar { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .dot-pulse { transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.15); } }
+      @keyframes radar { 0% { opacity: 0.65; transform: scale(0.95); } 100% { opacity: 0; transform: scale(2.8); } }
+      .dot-pulse { animation: pulse 2.4s ease-in-out infinite; }
+      .radar { animation: radar 2.4s ease-out infinite; }
+    }
+  </style>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="290.5" rx="16" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Section header -->
+  <text x="48" y="42" class="mono" font-size="11.5" font-weight="700" fill="#34D399" letter-spacing="1.6">CAREER TIMELINE</text>
+  <text x="1152" y="42" text-anchor="end" class="mono" font-size="11" fill="#64748B">3.5+ YEARS SHIPPING PRODUCTION SYSTEMS</text>
+  <line x1="48" y1="56" x2="1152" y2="56" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Vertical timeline rail -->
+  <line x1="70" y1="100" x2="70" y2="232" stroke="url(#lineGrad)" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Role 1: Zignuts Technolab (active) -->
+  <circle class="radar" cx="70" cy="100" r="6" fill="none" stroke="#34D399" stroke-width="1.5"/>
+  <circle class="dot-pulse" cx="70" cy="100" r="5.5" fill="#34D399"/>
+
+  <g transform="translate(102, 78)">
+    <rect width="1050" height="114" rx="12" fill="#0F172A" fill-opacity="0.92" stroke="#1E293B" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="114" rx="2" fill="#34D399" fill-opacity="0.9"/>
+
+    <!-- Header row -->
+    <text x="24" y="30" class="sans" font-size="16" font-weight="700" fill="#F8FAFC">Full Stack Web Developer</text>
+    <text x="232" y="30" class="mono" font-size="13" font-weight="600" fill="#34D399">@ Zignuts Technolab</text>
+    <rect x="844" y="13" width="184" height="24" rx="12" fill="#064E3B" fill-opacity="0.5" stroke="#34D399" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="936" y="29" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#6EE7B7">Nov 2022 – Present</text>
+
+    <!-- Description -->
+    <text x="24" y="57" class="sans" font-size="13" fill="#94A3B8">Architected scalable backends for AI-powered SaaS platforms (Node.js, FastAPI, LangChain, PostgreSQL, AWS).</text>
+    <text x="24" y="76" class="sans" font-size="13" fill="#94A3B8">Implemented Stripe billing, coupon engine, licensing, subscription limits, and credit/token metering.</text>
+
+    <!-- Impact chips -->
+    <g transform="translate(24, 86)">
+      <rect x="0" y="0" width="104" height="20" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+      <text x="52" y="13.5" text-anchor="middle" class="mono" font-size="10" fill="#A7F3D0">5+ AI SaaS</text>
+      <rect x="114" y="0" width="128" height="20" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+      <text x="178" y="13.5" text-anchor="middle" class="mono" font-size="10" fill="#BAE6FD">10+ MCP Modules</text>
+      <rect x="252" y="0" width="126" height="20" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+      <text x="315" y="13.5" text-anchor="middle" class="mono" font-size="10" fill="#C7D2FE">20+ Pipelines</text>
+      <rect x="388" y="0" width="128" height="20" rx="5" fill="#020617" stroke="#1E293B" stroke-width="1"/>
+      <text x="452" y="13.5" text-anchor="middle" class="mono" font-size="10" fill="#FDE68A">3+ RAG Systems</text>
+    </g>
+  </g>
+
+  <!-- Role 2: PeopleMatic Labs -->
+  <circle cx="70" cy="232" r="5" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+
+  <g transform="translate(102, 206)">
+    <rect width="1050" height="62" rx="12" fill="#0F172A" fill-opacity="0.78" stroke="#1E293B" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="62" rx="2" fill="#38BDF8" fill-opacity="0.7"/>
+    <text x="24" y="27" class="sans" font-size="15" font-weight="700" fill="#E2E8F0">Full Stack Developer Intern</text>
+    <text x="234" y="27" class="mono" font-size="12.5" font-weight="600" fill="#38BDF8">@ PeopleMatic Labs</text>
+    <text x="1028" y="27" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">Aug 2022 – Nov 2022</text>
+    <text x="24" y="48" class="sans" font-size="12.5" fill="#94A3B8">Delivered client-facing React, Node.js &amp; MongoDB features; improved sprint planning, testing, and release reliability.</text>
+  </g>
+</svg>
