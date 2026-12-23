@@ -1,0 +1,91 @@
+<svg width="1200" height="260" viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI SaaS System Architecture Blueprint">
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1200" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#0D1321"/>
+    </linearGradient>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <clipPath id="cardClip">
+      <rect width="255" height="142" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="258.5" rx="16" fill="url(#archBg)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="48" y="42" class="mono" font-size="11.5" font-weight="700" fill="#38BDF8" letter-spacing="1.6">REFERENCE ARCHITECTURE</text>
+  <text x="1152" y="42" text-anchor="end" class="mono" font-size="11" fill="#64748B">HOW I ARCHITECT AI-DRIVEN SaaS PLATFORMS</text>
+  <line x1="48" y1="56" x2="1152" y2="56" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Box 1: Client (x=48, w=255) -->
+  <g transform="translate(48, 82)">
+    <g clip-path="url(#cardClip)">
+      <rect width="255" height="142" fill="#0F172A"/>
+      <rect width="255" height="4" fill="#38BDF8" fill-opacity="0.9"/>
+    </g>
+    <rect width="255" height="142" rx="12" fill="none" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.2"/>
+    <text x="20" y="34" class="mono" font-size="11" font-weight="700" fill="#38BDF8" letter-spacing="0.8">01 · CLIENT &amp; STREAMING</text>
+    <text x="20" y="64" class="sans" font-size="14" font-weight="600" fill="#F1F5F9">Next.js · React · TypeScript</text>
+    <text x="20" y="88" class="mono" font-size="11.5" fill="#94A3B8">• TanStack AI / Query</text>
+    <text x="20" y="108" class="mono" font-size="11.5" fill="#94A3B8">• Zustand · shadcn/ui</text>
+    <text x="20" y="128" class="mono" font-size="11.5" fill="#94A3B8">• Real-time SSE / WebSockets</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 (303..331) -->
+  <line x1="307" y1="153" x2="326" y2="153" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowHead)"/>
+
+  <!-- Box 2: API & Orchestration (x=331, w=255) -->
+  <g transform="translate(331, 82)">
+    <g clip-path="url(#cardClip)">
+      <rect width="255" height="142" fill="#0F172A"/>
+      <rect width="255" height="4" fill="#818CF8" fill-opacity="0.9"/>
+    </g>
+    <rect width="255" height="142" rx="12" fill="none" stroke="#818CF8" stroke-opacity="0.42" stroke-width="1.2"/>
+    <text x="20" y="34" class="mono" font-size="11" font-weight="700" fill="#A5B4FC" letter-spacing="0.8">02 · API &amp; ORCHESTRATION</text>
+    <text x="20" y="64" class="sans" font-size="14" font-weight="600" fill="#F1F5F9">Node.js · FastAPI · tRPC</text>
+    <text x="20" y="88" class="mono" font-size="11.5" fill="#94A3B8">• Multi-tenant Auth &amp; RBAC</text>
+    <text x="20" y="108" class="mono" font-size="11.5" fill="#94A3B8">• Trigger–Action Engines</text>
+    <text x="20" y="128" class="mono" font-size="11.5" fill="#94A3B8">• Event-driven Pub/Sub</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 (586..614) -->
+  <line x1="590" y1="153" x2="609" y2="153" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowHead)"/>
+
+  <!-- Box 3: AI & Agent Layer (x=614, w=255) -->
+  <g transform="translate(614, 82)">
+    <g clip-path="url(#cardClip)">
+      <rect width="255" height="142" fill="#0F172A"/>
+      <rect width="255" height="4" fill="#34D399" fill-opacity="0.9"/>
+    </g>
+    <rect width="255" height="142" rx="12" fill="none" stroke="#34D399" stroke-opacity="0.42" stroke-width="1.2"/>
+    <text x="20" y="34" class="mono" font-size="11" font-weight="700" fill="#6EE7B7" letter-spacing="0.8">03 · AI &amp; AGENT LAYER</text>
+    <text x="20" y="64" class="sans" font-size="14" font-weight="600" fill="#F1F5F9">LangGraph · MCP Servers</text>
+    <text x="20" y="88" class="mono" font-size="11.5" fill="#94A3B8">• Multi-LLM Routing</text>
+    <text x="20" y="108" class="mono" font-size="11.5" fill="#94A3B8">• Tool Calling &amp; Telemetry</text>
+    <text x="20" y="128" class="mono" font-size="11.5" fill="#94A3B8">• RAG &amp; Vector Pipelines</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 (869..897) -->
+  <line x1="873" y1="153" x2="892" y2="153" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowHead)"/>
+
+  <!-- Box 4: Data & Infra (x=897, w=255) -->
+  <g transform="translate(897, 82)">
+    <g clip-path="url(#cardClip)">
+      <rect width="255" height="142" fill="#0F172A"/>
+      <rect width="255" height="4" fill="#FBBF24" fill-opacity="0.9"/>
+    </g>
+    <rect width="255" height="142" rx="12" fill="none" stroke="#FBBF24" stroke-opacity="0.42" stroke-width="1.2"/>
+    <text x="20" y="34" class="mono" font-size="11" font-weight="700" fill="#FCD34D" letter-spacing="0.8">04 · DATA &amp; INFRA</text>
+    <text x="20" y="64" class="sans" font-size="14" font-weight="600" fill="#F1F5F9">PostgreSQL · Redis · AWS</text>
+    <text x="20" y="88" class="mono" font-size="11.5" fill="#94A3B8">• Prisma / Sequelize ORM</text>
+    <text x="20" y="108" class="mono" font-size="11.5" fill="#94A3B8">• Docker · GitHub Actions</text>
+    <text x="20" y="128" class="mono" font-size="11.5" fill="#94A3B8">• Stripe · Token Metering</text>
+  </g>
+</svg>

@@ -1,0 +1,146 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ravi Raj — Backend-Focused Full Stack Engineer specializing in AI Systems and Workflow Automation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="50%" stop-color="#0D1321"/>
+      <stop offset="100%" stop-color="#0A101D"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 70) rotate(25) scale(420 260)">
+      <stop stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 250) rotate(-18) scale(460 280)">
+      <stop stop-color="#818CF8" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(920 75) scale(260 180)">
+      <stop stop-color="#34D399" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nameGrad" x1="72" y1="0" x2="540" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#38BDF8" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.9"/>
+      <stop offset="80%" stop-color="#34D399" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <clipPath id="rounded">
+      <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .dot-pulse { transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.28); } }
+      @keyframes floatA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+      @keyframes floatB { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(4px); } }
+      .cursor { animation: blink 1.1s infinite; }
+      .dot-pulse { animation: pulse 2.2s ease-in-out infinite; }
+      .node-a { animation: floatA 5.5s ease-in-out infinite; }
+      .node-b { animation: floatB 6.2s ease-in-out infinite; }
+    }
+  </style>
+
+  <g clip-path="url(#rounded)">
+    <!-- Base & ambient glows -->
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <rect width="1200" height="320" fill="url(#glowCyan)"/>
+    <rect width="1200" height="320" fill="url(#glowIndigo)"/>
+    <rect width="1200" height="320" fill="url(#glowEmerald)"/>
+
+    <!-- Top accent beam -->
+    <rect x="0" y="0" width="1200" height="3.5" fill="url(#accentLine)"/>
+
+    <!-- Left terminal badge -->
+    <g transform="translate(72, 46)">
+      <rect width="152" height="28" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B" stroke-width="1"/>
+      <text x="16" y="18.5" class="mono" font-size="12.5" font-weight="600" fill="#38BDF8">&gt;_</text>
+      <text x="40" y="18.5" class="mono" font-size="12" font-weight="600" fill="#CBD5E1" letter-spacing="0.4">CiaoRaviRaj</text>
+    </g>
+
+    <!-- Status pill (evergreen) -->
+    <g transform="translate(238, 46)">
+      <rect width="268" height="28" rx="14" fill="#064E3B" fill-opacity="0.42" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
+      <circle class="dot-pulse" cx="16" cy="14" r="4" fill="#34D399"/>
+      <text x="30" y="18.5" class="mono" font-size="11" font-weight="600" fill="#6EE7B7" letter-spacing="0.6">OPEN TO WORK · REMOTE / INDIA</text>
+    </g>
+
+    <!-- Main heading -->
+    <text x="72" y="148" class="sans" font-size="60" font-weight="800" fill="url(#nameGrad)" letter-spacing="-1.6">Ravi Raj</text>
+
+    <!-- Role subtitle -->
+    <text x="72" y="190" class="sans" font-size="21" font-weight="500" fill="#94A3B8">
+      Backend-Focused <tspan fill="#E2E8F0" font-weight="600">Full Stack Engineer</tspan> · <tspan fill="#38BDF8" font-weight="600">AI Systems</tspan> &amp; <tspan fill="#818CF8" font-weight="600">Automation</tspan>
+    </text>
+
+    <!-- Terminal command line (generous width, zero overlap with cursor) -->
+    <g transform="translate(72, 226)">
+      <rect width="600" height="44" rx="10" fill="#020617" fill-opacity="0.78" stroke="#1E293B" stroke-width="1"/>
+      <text x="18" y="27" class="mono" font-size="13.5" fill="#34D399">$</text>
+      <text x="34" y="27" class="mono" font-size="13.5" fill="#CBD5E1">stack</text>
+      <text x="86" y="27" class="mono" font-size="13.5" fill="#38BDF8">"Node.js · FastAPI · Next.js · LangGraph · MCP · Postgres"</text>
+      <rect class="cursor" x="572" y="14" width="8" height="16" rx="1.5" fill="#38BDF8"/>
+    </g>
+
+    <!-- Right-side schematic constellation -->
+    <g transform="translate(822, 48)">
+      <!-- Connector lines aligned to exact node centers -->
+      <line x1="74" y1="52" x2="185" y2="112" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <line x1="185" y1="112" x2="259" y2="42" stroke="#818CF8" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <line x1="185" y1="112" x2="259" y2="186" stroke="#34D399" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <line x1="185" y1="112" x2="68" y2="186" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <line x1="68" y1="186" x2="259" y2="186" stroke="#94A3B8" stroke-opacity="0.16" stroke-width="1"/>
+
+      <!-- Center hub (center 185, 112) -->
+      <g transform="translate(120, 82)">
+        <rect width="130" height="60" rx="12" fill="#0F172A" fill-opacity="0.94" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5"/>
+        <text x="65" y="27" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#38BDF8" letter-spacing="1.2">AI SAAS</text>
+        <text x="65" y="45" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">3.5+ yrs shipped</text>
+      </g>
+
+      <!-- Floating node: MCP (center 74, 52) -->
+      <g class="node-a">
+        <rect x="12" y="34" width="124" height="36" rx="9" fill="#0F172A" fill-opacity="0.92" stroke="#818CF8" stroke-opacity="0.52" stroke-width="1"/>
+        <text x="74" y="56" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#C7D2FE">MCP Servers</text>
+      </g>
+
+      <!-- Floating node: Workflows (center 259, 42) -->
+      <g class="node-b">
+        <rect x="195" y="24" width="128" height="36" rx="9" fill="#0F172A" fill-opacity="0.92" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="1"/>
+        <text x="259" y="46" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#BAE6FD">Agent Graphs</text>
+      </g>
+
+      <!-- Floating node: RAG (center 68, 186) -->
+      <g class="node-b">
+        <rect x="2" y="168" width="132" height="36" rx="9" fill="#0F172A" fill-opacity="0.92" stroke="#34D399" stroke-opacity="0.48" stroke-width="1"/>
+        <text x="68" y="190" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#A7F3D0">RAG + pgvector</text>
+      </g>
+
+      <!-- Floating node: SSE/Redis/Stripe (center 259, 186, widened to 168px) -->
+      <g class="node-a">
+        <rect x="175" y="168" width="168" height="36" rx="9" fill="#0F172A" fill-opacity="0.92" stroke="#FBBF24" stroke-opacity="0.48" stroke-width="1"/>
+        <text x="259" y="190" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#FDE68A">SSE · Redis · Stripe</text>
+      </g>
+    </g>
+
+    <!-- Footer metadata -->
+    <text x="1128" y="294" text-anchor="end" class="mono" font-size="11" fill="#64748B" letter-spacing="0.6">GANDHINAGAR, INDIA · UTC+5:30</text>
+    <text x="72" y="294" class="mono" font-size="11" fill="#64748B" letter-spacing="0.6">END-TO-END OWNERSHIP · SCHEMA → AGENTS → PRODUCTION</text>
+  </g>
+
+  <!-- Outer border placed outside clipPath so full 1.5px stroke renders crisply -->
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="16" stroke="#1E293B" stroke-width="1.5"/>
+</svg>
