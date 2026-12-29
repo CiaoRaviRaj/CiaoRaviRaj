@@ -43,7 +43,7 @@
     </g>
     <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
     <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">CONTRIBUTIONS</text>
-    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">628</text>
+    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">858</text>
     <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#38BDF8">last 12 months</text>
   </g>
 
@@ -54,7 +54,7 @@
     </g>
     <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
     <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">COMMITS</text>
-    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">463</text>
+    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">691</text>
     <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#34D399">all repos</text>
   </g>
 
@@ -65,7 +65,7 @@
     </g>
     <rect width="261" height="74" rx="12" fill="none" stroke="#1E293B" stroke-width="1"/>
     <text x="20" y="30" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1">PRs &amp; REVIEWS</text>
-    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">154</text>
+    <text x="20" y="59" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">155</text>
     <text x="241" y="57" text-anchor="end" class="mono" font-size="10.5" fill="#A5B4FC">last 12 months</text>
   </g>
 
@@ -120,7 +120,7 @@
   <g transform="translate(610, 168)">
     <rect width="542" height="172" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
     <text x="26" y="30" class="mono" font-size="10.5" font-weight="700" fill="#34D399" letter-spacing="1.2">12-MONTH VELOCITY</text>
-    <text x="516" y="30" text-anchor="end" class="mono" font-size="10" fill="#64748B">627 TOTAL · PEAK SEP (214)</text>
+    <text x="516" y="30" text-anchor="end" class="mono" font-size="10" fill="#64748B">857 TOTAL · PEAK DEC (239)</text>
     <circle cx="31" cy="48" r="3" fill="#34D399"/>
     <text x="39" y="51.5" class="mono" font-size="9.5" fill="#94A3B8">Commits</text>
     <circle cx="97" cy="48" r="3" fill="#818CF8"/>
@@ -147,17 +147,17 @@
     </g>
     <text x="209" y="121" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">6</text>
     <text x="209" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">May</text>
-    <clipPath id="mclip5"><rect x="236" y="122" width="28" height="10" rx="5"/></clipPath>
+    <clipPath id="mclip5"><rect x="236" y="123" width="28" height="9" rx="5"/></clipPath>
     <g clip-path="url(#mclip5)">
-      <rect x="236" y="122" width="28" height="10" fill="#0EA5E9" fill-opacity="0.52"/>
+      <rect x="236" y="123" width="28" height="9" fill="#0EA5E9" fill-opacity="0.52"/>
     </g>
-    <text x="250" y="117" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">36</text>
+    <text x="250" y="118" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">36</text>
     <text x="250" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Jun</text>
-    <clipPath id="mclip6"><rect x="277" y="114" width="28" height="18" rx="5"/></clipPath>
+    <clipPath id="mclip6"><rect x="277" y="116" width="28" height="16" rx="5"/></clipPath>
     <g clip-path="url(#mclip6)">
-      <rect x="277" y="114" width="28" height="18" fill="#0EA5E9" fill-opacity="0.52"/>
+      <rect x="277" y="116" width="28" height="16" fill="#0EA5E9" fill-opacity="0.52"/>
     </g>
-    <text x="291" y="109" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">63</text>
+    <text x="291" y="111" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">63</text>
     <text x="291" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Jul</text>
     <clipPath id="mclip7"><rect x="318" y="126" width="28" height="6" rx="5"/></clipPath>
     <g clip-path="url(#mclip7)">
@@ -165,32 +165,32 @@
     </g>
     <text x="332" y="121" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">20</text>
     <text x="332" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Aug</text>
-    <clipPath id="mclip8"><rect x="359" y="70" width="28" height="62" rx="5"/></clipPath>
+    <clipPath id="mclip8"><rect x="359" y="76" width="28" height="56" rx="5"/></clipPath>
     <g clip-path="url(#mclip8)">
-      <rect x="359" y="83" width="28" height="49" fill="#34D399" fill-opacity="0.95"/>
-      <rect x="359" y="70" width="28" height="13" fill="#A78BFA" fill-opacity="0.95"/>
+      <rect x="359" y="88" width="28" height="44" fill="#0EA5E9" fill-opacity="0.52"/>
+      <rect x="359" y="76" width="28" height="12" fill="#818CF8" fill-opacity="0.62"/>
     </g>
-    <text x="373" y="64" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6EE7B7">214</text>
-    <text x="373" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#F8FAFC">Sep</text>
-    <clipPath id="mclip9"><rect x="400" y="82" width="28" height="50" rx="5"/></clipPath>
+    <text x="373" y="71" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">214</text>
+    <text x="373" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Sep</text>
+    <clipPath id="mclip9"><rect x="400" y="87" width="28" height="45" rx="5"/></clipPath>
     <g clip-path="url(#mclip9)">
-      <rect x="400" y="102" width="28" height="30" fill="#0EA5E9" fill-opacity="0.52"/>
-      <rect x="400" y="82" width="28" height="20" fill="#818CF8" fill-opacity="0.62"/>
+      <rect x="400" y="105" width="28" height="27" fill="#0EA5E9" fill-opacity="0.52"/>
+      <rect x="400" y="87" width="28" height="18" fill="#818CF8" fill-opacity="0.62"/>
     </g>
-    <text x="414" y="77" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">174</text>
+    <text x="414" y="82" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">174</text>
     <text x="414" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Oct</text>
-    <clipPath id="mclip10"><rect x="441" y="103" width="28" height="29" rx="5"/></clipPath>
+    <clipPath id="mclip10"><rect x="441" y="106" width="28" height="26" rx="5"/></clipPath>
     <g clip-path="url(#mclip10)">
-      <rect x="441" y="114" width="28" height="18" fill="#0EA5E9" fill-opacity="0.52"/>
-      <rect x="441" y="103" width="28" height="11" fill="#818CF8" fill-opacity="0.62"/>
+      <rect x="441" y="116" width="28" height="16" fill="#0EA5E9" fill-opacity="0.52"/>
+      <rect x="441" y="106" width="28" height="10" fill="#818CF8" fill-opacity="0.62"/>
     </g>
-    <text x="455" y="98" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">101</text>
+    <text x="455" y="101" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">101</text>
     <text x="455" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Nov</text>
-    <clipPath id="mclip11"><rect x="482" y="126" width="28" height="6" rx="5"/></clipPath>
+    <clipPath id="mclip11"><rect x="482" y="70" width="28" height="62" rx="5"/></clipPath>
     <g clip-path="url(#mclip11)">
-      <rect x="482" y="126" width="28" height="6" fill="#0EA5E9" fill-opacity="0.52"/>
+      <rect x="482" y="70" width="28" height="62" fill="#34D399" fill-opacity="0.95"/>
     </g>
-    <text x="496" y="121" text-anchor="middle" class="mono" font-size="8.5" font-weight="500" fill="#64748B">9</text>
-    <text x="496" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#64748B">Dec</text>
+    <text x="496" y="64" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6EE7B7">239</text>
+    <text x="496" y="150" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#F8FAFC">Dec</text>
   </g>
 </svg>
